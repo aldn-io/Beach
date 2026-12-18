@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beach</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="loading" aria-hidden="true">
+    <div class="swash"></div>
+    <div class="swash late"></div>
+  </div>
+
+  <form id="settings" hidden>
+    <label class="field">
+      <span>Seed</span>
+      <input id="seed" maxlength="8" spellcheck="false" autocomplete="off">
+    </label>
+    <button id="new-beach" type="button">New beach</button>
+    <label class="field">
+      <span>Waves</span>
+      <input id="waves" type="range" min="0" max="2" step="0.05">
+    </label>
+    <label class="field">
+      <span>Viscosity</span>
+      <input id="viscosity" type="range" min="0.2" max="4" step="0.05">
+    </label>
+    <label class="field">
+      <span>Foam</span>
+      <input id="foam" type="range" min="0" max="2" step="0.05">
+    </label>
+    <label class="field">
+      <span>Sound</span>
+      <input id="sound" type="range" min="0" max="1" step="0.05">
+    </label>
+    <label class="field">
+      <span>Brush</span>
+      <input id="brush" type="range" min="0.15" max="0.8" step="0.01">
+    </label>
+    <h2>Castles</h2>
+    <label class="field">
+      <span>Count</span>
+      <input id="castles" type="range" min="0" max="3" step="1">
+    </label>
+    <label class="field">
+      <span>Size</span>
+      <input id="castle-size" type="range" min="0.6" max="2.2" step="0.05">
+    </label>
+    <label class="field">
+      <span>Ruin</span>
+      <input id="castle-ruin" type="range" min="0" max="1" step="0.05">
+    </label>
+    <label class="toggle">
+      <input id="debug" type="checkbox">
+      <span>Debug view</span>
+    </label>
+    <label class="toggle">
+      <input id="stats-toggle" type="checkbox">
+      <span>Performance stats</span>
+    </label>
+    <p class="help">Drag to dig. Shift-drag or right-drag to pile sand.</p>
+  </form>
+
+  <button id="starfish" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+      <polygon points="24,7 28.1,18.3 40.2,18.8 30.7,26.2 34,37.8 24,31 14,37.8 17.3,26.2 7.8,18.8 19.9,18.3"
+        fill="#E8865A" stroke="#E8865A" stroke-width="5" stroke-linejoin="round"></polygon>
+      <g fill="#F7C9A4">
+        <circle cx="24" cy="13" r="1.3"></circle>
+        <circle cx="34.5" cy="20.5" r="1.3"></circle>
+        <circle cx="30.5" cy="33" r="1.3"></circle>
+        <circle cx="17.5" cy="33" r="1.3"></circle>
+        <circle cx="13.5" cy="20.5" r="1.3"></circle>
+        <circle cx="24" cy="24" r="1.8"></circle>
+      </g>
+    </svg>
+  </button>
+
+  <div id="stats" hidden></div>
+  <div id="error" role="alert" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
